@@ -1,0 +1,40 @@
+{
+  "intervalMs": 15000,
+  "user": [
+    {
+      "applicationId": "1094687374484721784",
+      "token": "MTE0Mzc0MTg4NTA5ODI1MDI4MQ.GNLSCp.VMUgfyDrtll9XMfYWvd17_uQzzmqc17PrWjyjQ",
+      "setURL": [
+        "https://twitch.tv/chii"
+      ],
+      "Details": [
+        "꒰ time:t ꒱ ✦ ꒰ date:n ꒱",
+        "꒰ time:t ꒱ ✦ ꒰ date:th ꒱",
+        "꒰ day:th ꒱ ✦ ꒰ day:eg ꒱",
+        "꒰ time:t ꒱ ✦ ꒰ date:eg ꒱"
+      ],
+      "setState": [
+        "【 𝟏 / 𝟏𝟎 】👒ꔛ☆★☆★☆★☆★ꔛ",
+        "【 𝟐 / 𝟏𝟎 】👒ꔛ★☆★☆★☆★☆ꔛ",
+        "【 𝟑 / 𝟏𝟎 】👒ꔛ☆☆★☆★☆★★ꔛ",
+        "【 𝟒 / 𝟏𝟎 】👒ꔛ☆★☆★☆★☆★ꔛ"
+      ],
+      "LargeText": [
+        "⋆꒰ 🌡️ temp:c °𝐂 ꒱ εїз ꒰🍃 ping:ms ms ꒱⋆",
+        "⋆꒰ 🧠 ram:g ꒱ εїз ꒰ ⚡ cpu:g ꒱⋆"
+      ],
+      "largeImageLinks": [
+        "https://img1.pic.in.th/images/Flex-City-Neon-Logo-Animation.gif",
+        "https://img1.pic.in.th/images/Flex-City-Neon-Logo-Animation.gif"
+      ],
+      "smallImageLinks": [
+        "hhttps://img1.pic.in.th/images/FLEX-CITY-Neon-Motion-Collage.gif",
+        "https://img1.pic.in.th/images/FLEX-CITY-Neon-Motion-Collage.gif"
+      ],
+      "button1": "Discord",
+      "link1": "https://discord.gg/5gAsw4Pawq",
+      "button2": "YouTube",
+      "link2": "https://www.youtube.com/watch?v=0HQZQjC-76o"
+    }
+  ]
+}
