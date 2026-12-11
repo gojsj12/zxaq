@@ -7,7 +7,6 @@ const { Client, RichPresence } = require('discord.js-selfbot-v13');
 const CONFIG_PATH = path.join(__dirname, 'config.json');
 const TIME_ZONE = 'Asia/Bangkok';
 const FALLBACK_STREAM_URL = 'https://www.youtube.com/watch?v=0HQZQjC-76o';
-const FALLBACK_BUTTON_URL = 'https://discord.gg/5gAsw4Pawq';
 
 const sessions = new Map();
 let currentConfig = null;
@@ -49,22 +48,30 @@ function isValidHttpUrl(value) {
 function sanitizeStreamUrl(value) {
   if (!isValidHttpUrl(value)) return FALLBACK_STREAM_URL;
   const trimmed = value.trim();
-  const parsed = new URL(trimmed);
-  const host = parsed.hostname.toLowerCase();
-  const isTwitch = host === 'twitch.tv' || host.endsWith('.twitch.tv');
-  const isYouTube =
-    host === 'youtube.com' ||
-    host.endsWith('.youtube.com') ||
-    host === 'youtu.be';
-
-  if (!isTwitch && !isYouTube) {
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    const isTwitch = host === 'twitch.tv' || host.endsWith('.twitch.tv');
+    const isYouTube =
+      host === 'youtube.com' ||
+      host.endsWith('.youtube.com') ||
+      host === 'youtu.be';
+    return isTwitch || isYouTube ? trimmed : FALLBACK_STREAM_URL;
+  } catch {
     return FALLBACK_STREAM_URL;
   }
-  return trimmed;
 }
 
-function sanitizeButtonUrl(value) {
-  return isValidHttpUrl(value) ? value.trim() : FALLBACK_BUTTON_URL;
+function sanitizeDirectImageUrl(value) {
+  if (!isValidHttpUrl(value)) return '';
+  const trimmed = value.trim();
+  try {
+    const pathname = new URL(trimmed).pathname.toLowerCase();
+    const ok = /\.(png|jpe?g|gif|webp)$/.test(pathname);
+    return ok ? trimmed : '';
+  } catch {
+    return '';
+  }
 }
 
 function resolveUserToken(userCfg, index) {
@@ -238,26 +245,14 @@ function buildPresence(client, userCfg, stepIndex) {
   const details = formatPlaceholders(detailsRaw, ping).trim().slice(0, 128);
   const state = formatPlaceholders(stateRaw, ping).trim().slice(0, 128);
   const largeText = formatPlaceholders(largeTextRaw, ping).trim().slice(0, 128);
+  const largeImg = sanitizeDirectImageUrl(largeImgRaw);
+  const smallImg = sanitizeDirectImageUrl(smallImgRaw);
 
   if (details) rpc.setDetails(details);
   if (state) rpc.setState(state);
-  if (typeof largeImgRaw === 'string' && largeImgRaw.trim()) {
-    rpc.setAssetsLargeImage(largeImgRaw.trim());
-  }
-  if (typeof smallImgRaw === 'string' && smallImgRaw.trim()) {
-    rpc.setAssetsSmallImage(smallImgRaw.trim());
-  }
+  if (largeImg) rpc.setAssetsLargeImage(largeImg);
+  if (smallImg) rpc.setAssetsSmallImage(smallImg);
   if (largeText) rpc.setAssetsLargeText(largeText);
-
-  const btn1Label = String(userCfg.button1 || '').trim().slice(0, 32);
-  const btn2Label = String(userCfg.button2 || '').trim().slice(0, 32);
-
-  if (btn1Label && userCfg.link1) {
-    rpc.addButton(btn1Label, sanitizeButtonUrl(userCfg.link1));
-  }
-  if (btn2Label && userCfg.link2) {
-    rpc.addButton(btn2Label, sanitizeButtonUrl(userCfg.link2));
-  }
 
   return rpc;
 }
@@ -269,7 +264,7 @@ function applyPresenceSafe(session) {
     session.client.user.setActivity(rpc);
     session.stepIndex += 1;
   } catch (err) {
-    console.error(`[PRESENCE ERROR] ${session.client.user?.username || 'account'}:`, err?.message || err);
+    console.error(`[PRESENCE ERROR] ${session.client.user?.username || 'account'}:`, err?.code || err?.message || err);
   }
 }
 
